@@ -210,7 +210,7 @@
         </nav>
 
         <h1>Privacy Policy</h1>
-        <p class="last-updated">Last Updated: November 16, 2026 (Version 3.0)</p>
+        <p class="last-updated">Last Updated: December 4, 2026 (Version 3.1)</p>
 
         <div class="highlight-box">
             <p><strong>Atmos Weather</strong> (<code>io.github.atmosweather</code>) respects your privacy. The App is
@@ -231,12 +231,20 @@
         <ul>
             <li><strong>Location Data (Optional):</strong> If you grant runtime location permission, the App accesses
                 your device's GPS/network location through Google Play Services (Fused Location Provider) to retrieve
-                weather for your current location. Coordinates (latitude and longitude) are transmitted over HTTPS to
-                <strong>WeatherAPI.com</strong> solely to fetch weather, air quality, and forecast data. We do not
-                maintain a server-side location history or continuously track you for profiling.</li>
+                weather for your current location. Coordinates (latitude and longitude) are transmitted over HTTPS solely
+                to your active weather data provider (by default <strong>WeatherAPI.com</strong> with
+                <strong>Open-Meteo</strong> pollen/forecast enrichment, or—if selected by Atmos+ subscribers—<strong>Open-Meteo</strong>,
+                <strong>MET Norway</strong>, <strong>OpenWeatherMap</strong>, <strong>Pirate Weather</strong>, or
+                <strong>Rainbow Weather</strong>) to fetch weather, air quality, pollen, and forecast data. When viewing
+                radar previews or Interactive Rain Radar, map tile indices corresponding to the displayed region are
+                requested from <strong>CARTO Basemaps</strong> and <strong>RainViewer</strong>. We do not maintain a
+                server-side location history or continuously track you for profiling.</li>
             <li><strong>Location Search Queries:</strong> When you search for a city or place, your search text and a
                 session identifier are sent over HTTPS to the <strong>Mapbox Search Box API</strong> to retrieve
                 autocomplete suggestions and geographic coordinates.</li>
+            <li><strong>Weather Card Sharing (Optional):</strong> When you share a weather card, the App renders a PNG
+                image locally on your device cache and shares it via Android's system share sheet (<code>FileProvider</code>)
+                only with the destination app you explicitly choose.</li>
             <li><strong>Manual Backup Files (Optional Atmos+ Feature):</strong> If you create or restore a backup in
                 Settings, the App reads or writes a local JSON backup file only to the device folder or storage provider
                 you explicitly select via Android's Storage Access Framework. If you choose to export a backup file to a
@@ -267,9 +275,44 @@
                 <th>Data Processed</th>
             </tr>
             <tr>
-                <td><strong>WeatherAPI.com</strong></td>
+                <td><strong>WeatherAPI.com</strong> (Default)</td>
                 <td>Current weather, air quality index, weather alerts, forecasts, and weather condition icons</td>
                 <td>Location coordinates (latitude/longitude) or location query and HTTPS request metadata</td>
+            </tr>
+            <tr>
+                <td><strong>Open-Meteo</strong> (Enrichment &amp; Atmos+)</td>
+                <td>Weather forecasts, air quality, and pollen data enrichment</td>
+                <td>Location coordinates (latitude/longitude), timezone/unit parameters, and HTTPS request metadata</td>
+            </tr>
+            <tr>
+                <td><strong>MET Norway (Norwegian Meteorological Institute)</strong> (Atmos+)</td>
+                <td>Locationforecast 2.0 weather forecasts when selected as weather provider</td>
+                <td>Location coordinates (latitude/longitude), app version <code>User-Agent</code> header, cache headers, and HTTPS request metadata</td>
+            </tr>
+            <tr>
+                <td><strong>OpenWeatherMap (OpenWeather Ltd.)</strong> (Atmos+)</td>
+                <td>One Call weather forecasts, weather alerts, and air pollution data when selected as weather provider</td>
+                <td>Location coordinates (latitude/longitude), unit preferences, and HTTPS request metadata</td>
+            </tr>
+            <tr>
+                <td><strong>Pirate Weather</strong> (Atmos+)</td>
+                <td>NOAA/ECMWF-backed weather forecasts when selected as weather provider</td>
+                <td>Location coordinates (latitude/longitude), unit parameters, and HTTPS request metadata</td>
+            </tr>
+            <tr>
+                <td><strong>Rainbow Weather (Rainbow.ai)</strong> (Atmos+)</td>
+                <td>Weather forecasts and global precipitation nowcasts when selected as weather provider</td>
+                <td>Location coordinates (longitude/latitude), forecast window parameters, and HTTPS request metadata</td>
+            </tr>
+            <tr>
+                <td><strong>RainViewer</strong> (Atmos+)</td>
+                <td>Interactive Rain Radar map metadata and live precipitation radar overlay tiles</td>
+                <td>Map tile coordinates/zoom levels and HTTPS request metadata</td>
+            </tr>
+            <tr>
+                <td><strong>CARTO Basemaps / OpenStreetMap</strong></td>
+                <td>Light and dark map basemap tiles for radar previews and Interactive Rain Radar</td>
+                <td>Map tile coordinates/zoom levels for the displayed city/region and HTTPS request metadata</td>
             </tr>
             <tr>
                 <td><strong>Mapbox Search Box API</strong></td>
@@ -332,11 +375,14 @@
 
         <h2>4. Subscriptions &amp; In-App Purchases</h2>
         <p>Atmos Weather offers optional auto-renewing subscriptions (<strong>Atmos+</strong> &mdash; Monthly, including a
-            7-day free trial for eligible new subscribers, and Yearly) that unlock premium capabilities such as
-            unlimited saved locations, home-screen weather widgets and customization, premium color palettes and weather
-            icon styles, and local backup/restore. Payments are processed directly by <strong>Google Play</strong> as
-            merchant of record, and entitlement state is synchronized via <strong>RevenueCat</strong>. We do not receive
-            or store your payment card information.</p>
+            7-day free trial for eligible new subscribers, and Yearly) that unlock premium capabilities including
+            unlimited saved locations, additional weather providers (Open-Meteo standalone, MET Norway, OpenWeatherMap,
+            Pirate Weather, and Rainbow Weather), premium illustration styles &amp; Match Illustration Palette,
+            Interactive Rain Radar, Compare Cities, Ongoing Status Bar Notifications &amp; Smart Weather Alerts,
+            home-screen weather widgets and customization, premium color palettes and weather icon styles, all Share
+            Weather Card themes, and local backup/restore. Payments are processed directly by <strong>Google Play</strong>
+            as merchant of record, and entitlement state is synchronized via <strong>RevenueCat</strong>. We do not
+            receive or store your payment card information.</p>
 
         <h2>5. Data Storage, Retention, and Deletion</h2>
         <p>You can delete all locally stored locations, caches, and preferences at any time via Android
@@ -361,9 +407,11 @@
             Google Play).</p>
 
         <h2>6. Data Security</h2>
-        <p>Local data is protected by Android application sandboxing. All network communications with WeatherAPI.com,
-            Mapbox, Google/Firebase, Google Play Billing, and RevenueCat are encrypted in transit using HTTPS/TLS.
-            However, no method of electronic transmission or storage is 100% secure.</p>
+        <p>Local data is protected by Android application sandboxing. All network communications with integrated weather
+            providers (WeatherAPI.com, Open-Meteo, MET Norway, OpenWeatherMap, Pirate Weather, Rainbow Weather), radar
+            and map tile services (RainViewer, CARTO Basemaps), Mapbox, Google/Firebase, Google Play Billing, and
+            RevenueCat are encrypted in transit using HTTPS/TLS. However, no method of electronic transmission or storage
+            is 100% secure.</p>
 
         <h2>7. Children's Privacy</h2>
         <p>Atmos Weather is not directed at children under 13 years of age (or the applicable digital age of consent in
@@ -372,9 +420,16 @@
             <a href="mailto:sumitkahar073@gmail.com">sumitkahar073@gmail.com</a> so we can promptly delete it.</p>
 
         <h2>8. Third-Party Policies</h2>
-        <p>Integrated services operate under their own privacy policies:</p>
+        <p>Integrated services operate under their own privacy policies and terms:</p>
         <ul>
             <li><a href="https://www.weatherapi.com/privacy.aspx" target="_blank" rel="noopener">WeatherAPI.com Privacy Policy</a></li>
+            <li><a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Open-Meteo Terms &amp; Privacy</a></li>
+            <li><a href="https://api.met.no/doc/TermsOfService" target="_blank" rel="noopener">MET Norway (Norwegian Meteorological Institute) Terms of Service</a></li>
+            <li><a href="https://openweather.co.uk/privacy-policy" target="_blank" rel="noopener">OpenWeather (OpenWeatherMap) Privacy Policy</a></li>
+            <li><a href="https://pirateweather.net/" target="_blank" rel="noopener">Pirate Weather Documentation &amp; Service Information</a></li>
+            <li><a href="https://rainbow.ai/privacy-policy/" target="_blank" rel="noopener">Rainbow.ai Privacy Policy</a></li>
+            <li><a href="https://www.rainviewer.com/privacy-policy.html" target="_blank" rel="noopener">RainViewer Privacy Policy</a></li>
+            <li><a href="https://carto.com/privacy/" target="_blank" rel="noopener">CARTO Privacy Policy</a> &amp; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap Copyright</a></li>
             <li><a href="https://www.mapbox.com/legal/privacy" target="_blank" rel="noopener">Mapbox Privacy Policy</a></li>
             <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy (Google Play Services &amp; Billing)</a></li>
             <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy &amp; Security (Crashlytics &amp; Analytics)</a></li>
@@ -411,14 +466,20 @@
         </ul>
 
         <h3>10.3 International Transfers</h3>
-        <p>Integrated service providers (such as Google / Firebase, RevenueCat, Mapbox, and WeatherAPI.com) may process
-            data in countries outside your country of residence, including the United States, using approved transfer
-            safeguards such as Standard Contractual Clauses (SCCs) or recognized adequacy frameworks.</p>
+        <p>Integrated service providers (including WeatherAPI.com, Open-Meteo, MET Norway, OpenWeatherMap, Pirate
+            Weather, Rainbow.ai, RainViewer, CARTO, Mapbox, Google / Firebase, and RevenueCat) may process data in
+            countries outside your country of residence, including the EEA, United Kingdom, and United States, using
+            approved transfer safeguards such as Standard Contractual Clauses (SCCs) or recognized adequacy
+            frameworks.</p>
 
         <h2>11. Changes &amp; Version History</h2>
         <p>We may update this Privacy Policy periodically by posting the revised version here with an updated "Last
             Updated" date.</p>
         <ul>
+            <li><strong>Version 3.1 (December 4, 2026):</strong> Added disclosures and privacy links for newly integrated
+                weather providers (Open-Meteo, MET Norway, OpenWeatherMap, Pirate Weather, Rainbow Weather), radar and
+                map tile services (RainViewer, CARTO Basemaps / OpenStreetMap), local Weather Card sharing, and updated
+                Atmos+ subscription feature descriptions.</li>
             <li><strong>Version 3.0 (November 16, 2026):</strong> Removed obsolete Google AdMob / Advertising ID
                 disclosures (reflecting the ad-free app since v2.1.0), added Trader / EU DSA legal notice details,
                 GDPR Article 6 legal bases, retention periods, international transfer safeguards, supervisory authority
